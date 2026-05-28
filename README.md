@@ -27,4 +27,35 @@ Classification project using ML pipeline
 - **Inference Time**: ~5ms per prediction
 
 ---
+## Project Structure 
 
+ML_project_typeZ/ 
+├── README.md # This file
+├── requirements.txt # Python dependencies 
+├── setup.py # Package setup 
+   ├── Dockerfile # Docker configuration 
+   ├── docker-compose.yml # Multi-container setup │ 
+   ├── data/ │ ├── raw/ # Original data │ 
+   ├── processed/ # Cleaned data 
+      │ └── train_test_split.csv # Data split info │ 
+      ├── notebooks/ │ ├── 01_EDA.ipynb # Exploratory Data Analysis │ ├── 02_Feature_Engineering.ipynb │ └── 03_Model_Training.ipynb │ 
+          ├── src/ │ 
+          ├── init.py │
+          ├── config.py # Configuration management │ 
+          ├── preprocessing.py # Data preprocessing │
+          ├── feature_engineering.py │
+          ├── models.py # Model definitions │
+          ├── training.py # Training pipeline │
+          ├── evaluation.py # Evaluation metrics │ └── utils.py # Utility functions │
+          ├── app/ │
+              ├── init.py │ 
+              ├── main.py # FastAPI app │
+              ├── schemas.py # Pydantic models │ 
+               └── ml_model.py # Model wrapper │ 
+              ├── tests/ │ ├── init.py │
+              ├── test_preprocessing.py │
+              ├── test_models.py │ └── test_api.py │ 
+              ├── .github/workflows/ │
+              ├── ci.yml # CI/CD pipeline │ └── tests.yml # Automated tests │ 
+              ├── models/ # Saved models ├── results/ # Visualizations & reports 
+                └── logs/ # Application logs
