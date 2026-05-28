@@ -28,4 +28,3 @@ Classification project using ML pipeline
 
 ---
 
-## 🎯 Project Structure
